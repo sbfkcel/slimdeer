@@ -47,7 +47,7 @@ jobs:
             exit 1
           fi
           echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -72,7 +72,7 @@ jobs:
           smoke/slimdeer bench/images/icons/twemoji-1f4a1.png -o smoke/output.png
           smoke/slimdeer bench/images/icons/twemoji-1f4a1.png --score smoke/output.png
           test -s smoke/output.png
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: slimdeer-${{ matrix.target }}
           path: dist/*.tar.gz
@@ -98,9 +98,9 @@ jobs:
             exit 1
           fi
           echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Download release artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           pattern: slimdeer-*
           path: dist
